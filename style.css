@@ -1,0 +1,58 @@
+/* Добавьте эти стили в конец файла */
+
+/* WebView оптимизации */
+.browser-frame {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: white;
+    transition: opacity 0.3s;
+}
+
+.browser-frame[src="about:blank"] {
+    opacity: 0;
+}
+
+/* Индикатор загрузки для вкладок */
+.tab.loading .tab-favicon i {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Анимации для плавности */
+.tab-content {
+    transition: opacity 0.2s;
+}
+
+/* Оптимизация для высоких частот обновления */
+@media (prefers-reduced-motion: no-preference) {
+    .tab, .nav-btn, .link {
+        will-change: transform;
+    }
+}
+
+/* Поддержка темной темы для iframe */
+@media (prefers-color-scheme: dark) {
+    .browser-frame {
+        color-scheme: dark;
+    }
+}
+
+/* Улучшение фокуса для доступности */
+.url-bar:focus-visible,
+.search-container input:focus-visible {
+    outline: 2px solid #0066ff;
+    outline-offset: 2px;
+}
+
+/* Адаптация для очень высоких DPI */
+@media (min-resolution: 192dpi) {
+    .tab, .nav-btn, .link {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+}

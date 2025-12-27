@@ -1,0 +1,86 @@
+{
+  "name": "kernel-browser",
+  "version": "2.0.0",
+  "description": "Modern browser with WebView engine - Powered by Ubuway",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --enable-features=WebContents --inspect=9222",
+    "build:win": "electron-builder --win --x64",
+    "build:mac": "electron-builder --mac --universal",
+    "build:linux": "electron-builder --linux",
+    "package": "electron-builder --dir",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "build": {
+    "appId": "com.ubuway.kernel",
+    "productName": "Kernel Browser",
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "**/*",
+      "!**/node_modules/*/{CHANGELOG.md,README.md,README,readme.md,readme}",
+      "!**/node_modules/*/{test,__tests__,tests,powered-test,example,examples}",
+      "!**/node_modules/*.d.ts",
+      "!**/*.map",
+      "!*.log",
+      "!.gitignore"
+    ],
+    "win": {
+      "target": ["nsis", "portable"],
+      "icon": "assets/icons/icon.ico",
+      "asar": true,
+      "publisherName": "Ubuway",
+      "legalTrademarks": "Kernel Browser"
+    },
+    "mac": {
+      "target": ["dmg", "zip"],
+      "icon": "assets/icons/icon.icns",
+      "category": "public.app-category.utilities",
+      "identity": null
+    },
+    "linux": {
+      "target": ["AppImage", "deb", "snap"],
+      "icon": "assets/icons/icon.png",
+      "category": "Network",
+      "maintainer": "Ubuway <support@ubuway.com>"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Kernel Browser"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "ubuway",
+      "repo": "kernel-browser"
+    }
+  },
+  "keywords": [
+    "browser",
+    "electron",
+    "webview",
+    "blink",
+    "kernel",
+    "ubuway",
+    "modern"
+  ],
+  "author": "Ubuway",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.6.4",
+    "nodemon": "^3.0.1"
+  },
+  "dependencies": {
+    "electron-store": "^8.1.0"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  }
+}
